@@ -30,9 +30,19 @@ input:focus-visible{outline:3px solid var(--uva)}
 .op{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;margin-bottom:6px;font-weight:700}
 .op button{min-height:44px;margin:0;padding:0;background:var(--uva);font-size:22px}
 .firma{font-weight:800;margin:12px 0 0;color:var(--uva)}
-#foto{z-index:3}#vista2{position:sticky;top:-6px;z-index:1;box-shadow:0 0 0 6px var(--crema)}.op i{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:8px;vertical-align:-5px;border:2px solid #00000030}
+#foto,#rank{z-index:3}#vista2{position:sticky;top:-6px;z-index:1;box-shadow:0 0 0 6px var(--crema)}.op i{display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:8px;vertical-align:-5px;border:2px solid #00000030}
 #foto img{display:block;width:100%;border-radius:12px}
 #foto a{display:block;font-weight:800;color:var(--uva);padding:12px 0 0}
+.fila{display:grid;grid-template-columns:38px 44px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;background:#fff;border-radius:12px;padding:6px 10px 6px 4px;margin-bottom:6px}
+.fila.soy{background:var(--mostaza)}.fila canvas{width:44px;height:44px;border-radius:50%;display:block;position:static;margin:0}
+.fila .pu{font:400 22px/1 Ranchers,Impact,sans-serif;text-align:center;color:var(--rojo)}.fila.soy .pu{color:var(--tinta)}
+.fila b{display:block;line-height:1.15;overflow-wrap:anywhere}.fila small{font-size:13px}.fila .mo{font:400 21px/1.1 Ranchers,Impact,sans-serif;color:var(--uva);text-align:right}
+.fila .den{all:unset;display:block;font-size:13px;text-decoration:underline;color:#6b3a58;cursor:pointer;padding:6px 0;text-align:right}.fila .den:focus-visible{outline:2px solid var(--tinta)}
+.corte{margin:0;line-height:.6;font-weight:800}
+.pest{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.pest button{margin:0;min-height:44px;background:#e6d3ae;color:var(--tinta)}.pest button[aria-pressed=true]{background:var(--uva);color:#fff}
+.goo{background:#fff;color:#1f1f1f;border:2px solid #747775}
+.lin{all:unset;cursor:pointer;text-decoration:underline;font-weight:700;padding:10px 8px;color:var(--uva)}.lin:focus-visible{outline:3px solid var(--tinta)}
+#inv{background:#f8e3b2;border-radius:14px;padding:12px;margin:4px 0 8px}#inv p{margin:0}
 .tie{width:min(100%,430px)}
 .caja{font:400 34px/1 Ranchers,Impact,sans-serif;color:var(--uva);margin:0 0 4px}
 .tie h3{font:400 23px/1.1 Ranchers,Impact,sans-serif;color:var(--uva);margin:14px 0 6px;text-align:left}
@@ -59,6 +69,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--mostaza)
 <p>Estás solo en el carribar y se arma fila. ¿Aguantás la noche?</p>
 <button id="jugar">Abrir el carri</button>
 <div class="dos"><button class="sec" id="editar">Personaje y carri</button><button class="sec" id="tuto">Cómo se juega</button></div>
+<div class="dos" id="linea" hidden><button class="sec" id="verrank">Ranking</button><button class="sec" id="cuenta">Entrar con mi cuenta</button></div>
 <button class="sec" id="cero" hidden>Empezar de cero</button>
 <p class="firma">Hecho por Seba Barrios</p>
 <p class="chico" style="margin-top:4px">Muestra bebidas alcohólicas: para mayores de 18.</p>
@@ -71,6 +82,10 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--mostaza)
 <div class="dos"><button class="sec" id="azaroso">Sorpresa</button><button id="hecho">Listo</button></div>
 </div></div>
 <div class="capa" id="tienda" hidden><div class="cartel tie"><h2>El galpón</h2><p class="caja" id="cajat"></p><p id="avisot"></p><div id="lista"></div><div class="pie"><button id="abrir"></button></div></div></div>
+<div class="capa" id="rank" hidden><div class="cartel tie"><h2>Ranking</h2>
+<div class="pest"><button data-t="semana" aria-pressed="true">Esta semana</button><button data-t="historico" aria-pressed="false">Histórico</button></div>
+<p id="rmsg" role="status"></p><div id="rlista"></div><div id="rcuenta"></div>
+<div class="pie"><button id="rvolver">Volver</button></div></div></div>
 <div class="capa" id="radio" hidden><div class="cartel rad"><h2>La radio</h2>
 <div class="dial" aria-live="polite"><b id="tema"></b><span id="emisora"></span></div>
 <div class="tec"><button id="ant" aria-label="Tema anterior"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button id="play" aria-label="Pausar o reproducir"><svg viewBox="0 0 24 24"><path id="playd" d=""/></svg></button><button id="sig" aria-label="Tema siguiente"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div>
@@ -80,6 +95,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--mostaza)
 <div class="capa" id="foto" hidden><div class="cartel"><img id="img" alt="Imagen con tu resultado"><p class="chico">Mantené apretada la imagen para guardarla o compartirla.</p><a id="baja" download="marche-un-chori.png">Descargar imagen</a><button class="sec" id="cerrar">Cerrar</button></div></div>
 <div class="capa" id="fin" hidden><div class="cartel">
 <h2 id="rango"></h2><p id="sub"></p><div class="num" id="plata"></div><p id="detalle"></p>
+<div id="inv" hidden><p id="invt"></p><button id="invb"></button></div>
 <button id="otro">Ir al galpón</button><button class="sec" id="compartir">Compartir imagen</button><button class="sec" id="copiar">Copiar texto</button>
 <p class="firma">Hecho por Seba Barrios</p></div></div>
 <script>
@@ -119,7 +135,8 @@ const CARRIS=['El Chori Feliz','Lo de Cacho','Doña Grasa','Sin Habilitación','
 const OPS=[['piel','Piel',PIEL.length],['est','Peinado',4],['pelo','Color de pelo',PELO.length],['barba','Barba',3],['len','Anteojos',2],['gorro','Gorro',4],['del','Delantal',DEL.length],['tol','Toldo',TOL.length]];
 let yoD={nom:'',carri:'',piel:1,est:0,pelo:0,barba:0,len:0,gorro:1,del:0,tol:0},visto={};try{Object.assign(yoD,JSON.parse(localStorage.getItem('carri-yo')||'{}'));visto=JSON.parse(localStorage.getItem('carri-visto')||'{}')||{}}catch(e){}
 const guarda=()=>{try{localStorage.setItem('carri-yo',JSON.stringify(yoD));localStorage.setItem('carri-visto',JSON.stringify(visto))}catch(e){}};
-const yo={get nom(){return yoD.nom||'jefe'},get carri(){return yoD.carri||'El Chori Feliz'},get toldo(){return TOL[yoD.tol%TOL.length]||TOL[0]},get p(){const q=(A,i)=>A[i%A.length]||A[0];return{yo:1,piel:q(PIEL,yoD.piel),pelo:q(PELO,yoD.pelo),est:q(ESTI,yoD.est),ropa:'#f3efe4',barba:yoD.barba,len:yoD.len,gorro:yoD.gorro,del:q(DEL,yoD.del),patria:PT.tiene.patria}}};
+const yo={get nom(){return yoD.nom||'jefe'},get carri(){return yoD.carri||'El Chori Feliz'},get toldo(){return TOL[yoD.tol%TOL.length]||TOL[0]},get p(){return cara(yoD,PT.tiene.patria)}};
+function cara(a,patria){const n=k=>Math.abs(parseInt(a[k])||0),q=(A,k)=>A[n(k)%A.length];return{yo:1,piel:q(PIEL,'piel'),pelo:q(PELO,'pelo'),est:q(ESTI,'est'),ropa:'#f3efe4',barba:n('barba')%3,len:n('len')%2,gorro:n('gorro')%4,del:q(DEL,'del'),patria:patria?1:0}}
 const FER_=[{f:.3,l:'30/70',d:'clásico'},{f:.5,l:'50/50',d:'cargado'},{f:.2,l:'20/80',d:'suavecito'},{f:.7,l:'70/30',d:'bravo'}];
 const NS={pancho:'Superpancho',chori:'Choripán',morci:'Morcipán',vacio:'Sánguche de vacío',lomo:'Lomito',mila:'Sánguche de mila',pati:'Hamburguesa',patinesa:'Hamburguesa rebozada'},NC={chori:'Chorizo',morci:'Morcilla',vacio:'Vacío',lomo:'Lomo',mila:'Milanesa',pati:'Hamburguesa',patinesa:'Rebozada',pancho:'Salchicha'},NT={...NS,vacio:'Vacío',mila:'Milanesa',patinesa:'Hamb. rebozada'};
 const REDO=k=>k==='pati'||k==='patinesa',REB=k=>k==='mila'||k==='patinesa';
@@ -192,7 +209,7 @@ function termina(){G.fase='fin';vol('fritura',0);vol('chorro',0);const m=G.notas
  PT.caja+=G.plata;PT.noche=G.noche+1;PT.ayu=[];guardaP();const caja=PT.caja;
  const $$=n=>'$'+n.toLocaleString('es-AR');$('rango').textContent=r[0];$('sub').textContent=r[1];$('plata').textContent=$$(G.plata);
  $('detalle').textContent=`Noche ${G.noche}: atendiste a ${G.ok} de ${TOTAL}.`+(G.mejor?` Lo mejor: ${G.mejor.n} (${Math.round(G.mejor.q)}/100).`:'')+` En la caja: ${$$(caja)}.`;
- G.res={r:r[0]};G.texto=`¡Marche un chori! En ${yo.carri} hice ${$$(G.plata)} de propina en la noche ${G.noche}. Rango: ${r[0]}. ¿Me ganás?`;$('copiar').textContent='Copiar texto';$('fin').hidden=false}
+ G.res={r:r[0]};G.texto=`¡Marche un chori! En ${yo.carri} hice ${$$(G.plata)} de propina en la noche ${G.noche}. Rango: ${r[0]}. ¿Me ganás?`;$('copiar').textContent='Copiar texto';$('fin').hidden=false;finNoche()}
 $('otro').onclick=()=>abreTienda();
 $('copiar').onclick=async()=>{try{await navigator.clipboard.writeText(G.texto);$('copiar').textContent='¡Copiado!'}catch(e){$('copiar').textContent='No se pudo copiar'}};
 
@@ -246,7 +263,7 @@ function listoBirra(){if(birra.b+birra.e<.3)return decir('Está casi vacío',C.r
 
 
 
-const guardaP=()=>{try{localStorage.setItem('carri-partida',JSON.stringify(PT))}catch(e){}},hay=k=>G.tut?0:PT.tiene[k]||0,plata=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('es-AR');
+const guardaP=()=>{try{localStorage.setItem('carri-partida',JSON.stringify(PT))}catch(e){}if(typeof subeP==='function')subeP()},hay=k=>G.tut?0:PT.tiene[k]||0,plata=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('es-AR');
 const N_GAS=4,N_MUG=6,N_AYU=5,conGas=()=>!G.tut&&G.noche>=N_GAS,conMug=()=>!G.tut&&G.noche>=N_MUG;
 // id, nombre, qué hace, precios por nivel, noche desde la que aparece, rubro
 const TIENDA=[
@@ -697,7 +714,7 @@ $('ops').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.d
 for(const k of['nom','carri'])$(k).oninput=()=>{yoD[k]=$(k).value.replace(/\s+/g,' ').trimStart().slice(0,k==='nom'?12:18);guarda()};
 let vaA=null;function abreEditor(sig){vaA=sig;$('nom').value=yoD.nom;$('carri').value=yoD.carri;pintaOps();$('inicio').hidden=true;$('armar').hidden=false}
 $('azaroso').onclick=()=>{for(const[k,,n]of OPS)yoD[k]=Math.random()*n|0;if(yoD.barba&&yoD.est===2)yoD.barba=0;yoD.nom=R(NOMS);yoD.carri=R(CARRIS);$('nom').value=yoD.nom;$('carri').value=yoD.carri;pintaOps();guarda()};
-$('hecho').onclick=()=>{audio();yoD.nom=yoD.nom.trim()||R(NOMS);yoD.carri=yoD.carri.trim()||R(CARRIS);visto.yo=1;guarda();$('armar').hidden=true;if(vaA)vaA();else{$('inicio').hidden=false;pintaInicio()}};
+$('hecho').onclick=()=>{audio();yoD.nom=yoD.nom.trim()||R(NOMS);yoD.carri=yoD.carri.trim()||R(CARRIS);visto.yo=1;guarda();if(ses)subeCarri().then(subeP).catch(()=>{});$('armar').hidden=true;if(vaA)vaA();else{$('inicio').hidden=false;pintaInicio()}};
 const juega=()=>!visto.tut?empiezaTut():PT.noche>1?abreTienda():arranca();pintaInicio();
 $('jugar').onclick=()=>{audio();visto.yo?juega():abreEditor(juega)};$('editar').onclick=()=>abreEditor(null);$('tuto').onclick=()=>{audio();empiezaTut()};
 function tarjeta(){const c=document.createElement('canvas');c.width=1080;c.height=1350;conCtx(c.getContext('2d'),()=>{x.fillStyle='#2b1552';x.fillRect(0,0,1080,1350);x.save();x.translate(0,200);carrito(1080,608,1);x.restore();for(let i=0;i<12;i++){x.fillStyle=i%2?'#fff4dc':yo.toldo;x.beginPath();x.moveTo(i*90,0);x.lineTo(i*90+90,0);x.lineTo(i*90+90,50);x.arc(i*90+45,50,45,0,PI);x.fill()}
@@ -711,7 +728,38 @@ function cuadro(t){requestAnimationFrame(cuadro);const quieto=G.fase!=='juego'||
  if(quieto){if(t-ultV>120){ultV=t;vistas()}return}
  if(dt<250){medidos++;if(dt>27)lentos++;if(medidos>=90){if(lentos>38&&CAL>1){CAL=CAL>1.5?1.5:CAL>1.25?1.25:1;try{localStorage.setItem('carri-cal',CAL)}catch(e){}medir()}medidos=lentos=0}}}
 document.fonts?.ready.then(()=>{SP.clear();PTE.clear()});document.fonts?.addEventListener?.('loadingdone',()=>{SP.clear();PTE.clear()});
-window.juego={SP,get CAL(){return CAL},get PT(){return PT},guardaP,alegria,suciedad,multP,multT,mancha,tareas,abrePuesto,fuego,cxL,get LG(){return LG},RAD,EMIS,RITMO,GAN,FORMA,orquesta,visto,yoD,pasoTut,tarjeta,G,get liso(){return liso},get vaso(){return vaso},get birra(){return birra},get cono(){return cono},get Y(){return Y},get S(){return S},get H(){return H},my,falta,suma};
+
+// ---------- cuenta y ranking (Supabase) ----------
+// La clave es pública a propósito: los permisos los controla la base
+const SB='https://jqovsjtaaxayuqjondlp.supabase.co',SBK='sb_publishable_f7jOMkrAfBIbIpp70uyMkA_zISEk9xm',CON=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname);
+let sb=null,ses=null,conG=null,rtipo='semana',mj={};try{mj=JSON.parse(localStorage.getItem('carri-mejor')||'{}')||{}}catch(e){}
+const lun=()=>{const d=new Date(Date.now()-3*36e5);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)};
+async function rpc(f,a={}){const t=sb?(await sb.auth.getSession()).data.session?.access_token:null,q=await fetch(SB+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify(a)}),x=await q.text();let j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!q.ok)throw new Error(j?.message||'red');return j}
+let cargaSB=null;function traeSB(){return cargaSB||=new Promise((ok,no)=>{const e=document.createElement('script');e.src='supabase.js';e.onload=()=>{sb=window.supabase.createClient(SB,SBK,{auth:{flowType:'pkce',persistSession:true,detectSessionInUrl:true,storageKey:'carri-sesion'}});sb.auth.onAuthStateChange((ev,s)=>{const antes=ses?.user?.id;ses=s;pintaCuenta();if(s&&s.user.id!==antes)setTimeout(sincro,0)});ok(sb)};e.onerror=()=>{cargaSB=null;no(new Error('red'))};document.head.append(e)})}
+async function miraG(){if(conG==null)try{const q=await fetch(SB+'/auth/v1/settings',{headers:{apikey:SBK}});if(q.ok)conG=!!(await q.json()).external?.google}catch(e){}return conG}
+async function entraG(b){const di=t=>{if(b){b.textContent=t}};if(/Instagram|FBAN|FBAV/.test(navigator.userAgent))return di('Abrí el link en Chrome o Safari para entrar');di('Un segundo…');if(!await miraG())return di(conG===false?'Las cuentas abren muy pronto':'Sin conexión. Probá de nuevo');try{await traeSB();const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}catch(e){di('No se pudo entrar. Probá de nuevo')}}
+const aspecto=()=>{const o={};for(const[k]of OPS)o[k]=yoD[k];o.patria=PT.tiene.patria?1:0;return o};
+let nomMal=0;async function subeCarri(){if(!ses)return;try{await rpc('guardar_carri',{p_nombre:(yoD.nom||'Jefe').slice(0,12),p_carri:(yoD.carri||'El Chori Feliz').slice(0,18),p_aspecto:aspecto()});nomMal=0}catch(e){nomMal=/nombre_no/.test(e.message)?1:nomMal;throw e}}
+let tSube=0;function subeP(){if(!ses)return;clearTimeout(tSube);tSube=setTimeout(async()=>{try{await sb.from('partidas').upsert({user_id:ses.user.id,datos:{...PT,yo:yoD},actualizado:new Date().toISOString()})}catch(e){}},1500)}
+async function sincro(){try{const{data,error}=await sb.from('partidas').select('datos').maybeSingle();if(error)throw error;const d=data?.datos,libre=G.fase!=='juego';if(d&&d.noche>PT.noche&&libre){const{yo:y,...p}=d;PT={...PT0(),...p};if(y)yoD={...yoD,...y};visto.yo=visto.tut=1;guarda();try{localStorage.setItem('carri-partida',JSON.stringify(PT))}catch(e){}SP.clear();pintaInicio()}else subeP();
+  await subeCarri();await subeMejor()}catch(e){}pintaCuenta();if(!$('rank').hidden)abreRank();else if(!$('fin').hidden)pintaInv()}
+async function subeMejor(){if(ses&&mj.p&&mj.s===lun()&&!mj.ok){await rpc('registrar_noche',{p_noche:mj.n,p_propina:mj.p,p_clientes:mj.c});mj.ok=1;guardaM()}}
+const guardaM=()=>{try{localStorage.setItem('carri-mejor',JSON.stringify(mj))}catch(e){}};
+async function finNoche(){const rec=mj.s!==lun()||G.plata>(mj.p||0);if(rec&&G.plata>0&&G.ok>0){mj={s:lun(),n:G.noche,p:G.plata,c:G.ok,ok:0};guardaM()}$('inv').hidden=true;if(!CON||!mj.p)return;subeP();if(ses)try{await subeMejor()}catch(e){}if(ses||rec)pintaInv(rec)}
+async function pintaInv(rec=1){const b=$('invb');b.textContent='';try{if(ses){const j=await rpc('ranking',{p_tipo:'semana'});if(nomMal)$('invt').textContent='Ese nombre no se puede usar en el ranking. Cambialo en "Personaje y carri".';else if(j.mio)$('invt').textContent=`${yo.carri} está en el puesto ${j.mio} de ${j.total} esta semana.`;else return;b.textContent='Ver el ranking';b.onclick=()=>abreRank()}
+  else{if(!rec||!await miraG())return;const n=await rpc('puesto_estimado',{p_propina:mj.p});$('invt').textContent=`Con ${plata(mj.p)}, ${yo.carri} estaría en el puesto ${n} de la semana.`;b.textContent='Entrar al ranking';b.onclick=()=>entraG(b)}$('inv').hidden=$('fin').hidden}catch(e){}}
+function pintaCuenta(){$('linea').hidden=!CON;$('cuenta').textContent=ses?'Mi cuenta':'Entrar con mi cuenta'}
+const mkel=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function filaR(f){const d=mkel('div','fila'+(f.soy?' soy':'')),c=mkel('canvas');c.width=c.height=88;conCtx(c.getContext('2d'),()=>{x.fillStyle='#8c6ab0';x.fillRect(0,0,88,88);x.translate(44,150);x.scale(.88,.88);persona({p:cara(f.aspecto||{},f.aspecto?.patria),sale:1,animo:1,pac:1,max:1},0,0)});const m=mkel('div');m.append(mkel('b','',f.carri),mkel('small','',f.nombre+' · noche '+f.noche));const p=mkel('div');p.append(mkel('div','mo',plata(f.propina)));if(ses&&!f.soy){const z=mkel('button','den','Denunciar');z.setAttribute('aria-label','Denunciar el nombre de '+f.carri);z.onclick=async()=>{z.disabled=true;try{await rpc('denunciar',{p_id:f.id});z.textContent='Gracias'}catch(e){z.textContent='Sin conexión';z.disabled=false}};p.append(z)}d.append(mkel('div','pu',f.puesto),c,m,p);return d}
+async function abreRank(t=rtipo){rtipo=t;$('rank').hidden=false;for(const b of document.querySelectorAll('.pest button'))b.setAttribute('aria-pressed',b.dataset.t===t);const L=$('rlista'),M=$('rmsg');M.textContent='Buscando los carris…';pieCuenta();try{const j=await rpc('ranking',{p_tipo:t});if(t!==rtipo)return;L.textContent='';let u=0;for(const f of j.filas){if(f.puesto>u+1)L.append(mkel('p','corte','⋯'));L.append(filaR(f));u=f.puesto}
+  const y=j.filas.find(f=>f.soy),ar=y&&j.filas.find(f=>f.puesto===y.puesto-1);M.textContent=!j.total?(t==='semana'?'Todavía no hay nadie esta semana. ¡Sé el primero!':'Todavía no hay carris.'):y?(ar?`Te faltan ${plata(ar.propina-y.propina+10)} para pasar a ${ar.carri}.`:'¡Vas primero! A ver quién te baja.'):`${j.total} ${j.total===1?'carri compite':'carris compiten'} por la mejor noche.${t==='semana'?' El lunes arranca de cero.':''}`}catch(e){L.textContent='';M.textContent='No se pudo cargar el ranking. Fijate si tenés conexión.'}}
+async function pieCuenta(){const D=$('rcuenta');D.textContent='';if(ses){const q=mkel('p','chico','Entraste como '+(ses.user.email||'invitado')+'. Tu mail no se muestra a nadie.'),a=mkel('button','lin','Cerrar sesión'),b=mkel('button','lin','Borrar mi cuenta');let s=0;a.onclick=async()=>{await sb.auth.signOut({scope:'local'});ses=null;pintaCuenta();abreRank()};b.onclick=async()=>{if(!s){s=1;b.textContent='¿Seguro? Se borra del ranking. Tocá otra vez';return}try{await rpc('borrar_cuenta');await sb.auth.signOut({scope:'local'});ses=null;mj.ok=0;pintaCuenta();abreRank()}catch(e){b.textContent='No se pudo. Probá de nuevo'}};D.append(q,a,b)}
+ else{const b=mkel('button','goo','Entrar con Google');b.onclick=()=>entraG(b);D.append(b);miraG().then(v=>{if(v===false&&b.isConnected){b.textContent='Las cuentas abren muy pronto';b.disabled=true}})}
+ const l=mkel('a','lin','Privacidad');l.href='privacidad.html';D.append(l)}
+for(const b of document.querySelectorAll('.pest button'))b.onclick=()=>abreRank(b.dataset.t);
+$('verrank').onclick=()=>abreRank('semana');$('cuenta').onclick=()=>ses?abreRank():entraG($('cuenta'));$('rvolver').onclick=()=>{$('rank').hidden=true};
+if(CON){pintaCuenta();let hs=0;try{hs=!!localStorage.getItem('carri-sesion')}catch(e){}if(hs||/[?&](code|error)=/.test(location.search))traeSB().then(async()=>{await sb.auth.getSession();if(/[?&](code|error)=/.test(location.search))history.replaceState(null,'',location.pathname)}).catch(()=>{})}
+window.juego={get ses(){return ses},mj,cara,SP,get CAL(){return CAL},get PT(){return PT},guardaP,alegria,suciedad,multP,multT,mancha,tareas,abrePuesto,fuego,cxL,get LG(){return LG},RAD,EMIS,RITMO,GAN,FORMA,orquesta,visto,yoD,pasoTut,tarjeta,G,get liso(){return liso},get vaso(){return vaso},get birra(){return birra},get cono(){return cono},get Y(){return Y},get S(){return S},get H(){return H},my,falta,suma};
 const h=window.claude?.hot,ini=d=>{requestAnimationFrame(cuadro)};
 h?.snapshot?.(()=>({noche:G.noche}));h?.ready?h.ready(ini):ini(h?.data);
 }

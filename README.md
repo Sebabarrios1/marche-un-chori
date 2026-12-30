@@ -15,6 +15,7 @@ Juego de carribar argentino para el navegador, pensado para el celular. Llegan c
 - Imagen del resultado para compartir
 - Radio con cinco géneros y diez temas originales, tocados con Web Audio
 - Progreso guardado en el dispositivo y tienda de mejoras
+- Cuenta opcional con Google, partida en la nube y ranking semanal e histórico
 - Alegría del puesto, plantitas, garrafa, limpieza y ayudantes
 
 ## Cómo correrlo
@@ -27,7 +28,7 @@ Importá el repositorio, elegí **Other** como framework y dejá vacío el coman
 
 ## Tecnología
 
-HTML, CSS y JavaScript en un solo archivo. Los gráficos se dibujan en Canvas 2D y los sonidos se generan con Web Audio. La única carga externa son las tipografías de Google Fonts.
+HTML, CSS y JavaScript en un solo archivo. Los gráficos se dibujan en Canvas 2D y los sonidos se generan con Web Audio. Las cuentas y el ranking usan Supabase (`supabase.js` es la librería oficial, versión 2.121.0). La clave que figura en el código es la pública: los permisos se controlan en la base con RLS y funciones. Las tipografías vienen de Google Fonts.
 
 ## Próximos pasos
 
