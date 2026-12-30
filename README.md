@@ -13,6 +13,9 @@ Juego de carribar argentino para el navegador, pensado para el celular. Llegan c
 - Tutorial jugable, que se puede saltear
 - Personaje y carri personalizables
 - Imagen del resultado para compartir
+- Radio con cinco géneros y diez temas originales, tocados con Web Audio
+- Progreso guardado en el dispositivo y tienda de mejoras
+- Alegría del puesto, plantitas, garrafa, limpieza y ayudantes
 
 ## Cómo correrlo
 
@@ -28,7 +31,8 @@ HTML, CSS y JavaScript en un solo archivo. Los gráficos se dibujan en Canvas 2D
 
 ## Próximos pasos
 
-- Mejoras del carri con la plata de la caja
+- Parejas, familias y equipos con pedidos grandes
+- Reputación, eventos y premios
 - Otros lugares del país, con su propio menú y estética
 
 El juego muestra bebidas alcohólicas: para mayores de 18.
