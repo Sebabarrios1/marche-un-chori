@@ -1,0 +1,29 @@
+# ¡Marche un chori!
+
+Juego de carribar argentino para el navegador, pensado para el celular. Llegan clientes, se arma fila y hay que cocinar a punto, armar solo lo que pide cada comanda y servir antes de que se vayan.
+
+## Menú
+
+- **Comida:** choripán, morcipán, vacío, lomito, milanesa, pati, patinesa y superpancho
+- **Papas:** cono solo, con cheddar o con kétchup
+- **Bebida:** fernet, Gancia, birra de 500 y liso
+
+## Cómo correrlo
+
+No tiene dependencias ni build. Abrí `index.html` en el navegador.
+
+## Cómo publicarlo en Vercel
+
+Importá el repositorio, elegí **Other** como framework y dejá vacío el comando de build.
+
+## Tecnología
+
+HTML, CSS y JavaScript en un solo archivo. Los gráficos se dibujan en Canvas 2D y los sonidos se generan con Web Audio. La única carga externa son las tipografías de Google Fonts.
+
+## Próximos pasos
+
+- Imagen del resultado para compartir
+- Mejoras del carri con la plata de la caja
+- Otros lugares del país, con su propio menú y estética
+
+El juego muestra bebidas alcohólicas: para mayores de 18.
