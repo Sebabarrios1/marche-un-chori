@@ -105,22 +105,25 @@ const nuevoVaso=()=>({f:0,c:0,e:0,mess:0,k:G.trago}),nuevoLiso=()=>({b:0,e:0,mes
 let vaso=nuevoVaso(),liso=nuevoLiso(),birra=nuevaBirra(),cono=nuevoCono(),util='papas',pul=null,ult=[],bolsa=[],bolsaB=[];
 const migas=Array.from({length:140},()=>Array.from({length:5},()=>[Math.random(),Math.random(),Math.random()]));
 const azar=Array.from({length:120},()=>[Math.random(),Math.random(),Math.random()]);
-const TOTAL=8,PX=[67,200,333];
+// dificultad por noche: clientes, máximo en la fila, segundos entre llegadas, paciencia
+const NIVEL=[[5,2,45,3.2],[6,2,38,2.8],[7,2,32,2.5],[8,3,30,2.3]],nivel=()=>NIVEL[G.noche-1]||[8,3,Math.max(12,30-3*(G.noche-4)),Math.max(1.4,2.3-.15*(G.noche-4))];
+const maxFila=()=>G.noche===1&&G.lleg<3?1:nivel()[1];
+let TOTAL=NIVEL[0][0];const PX=[67,200,333];
 function decir(t,col=C.uva){G.toast={t:t.replace('!.','!'),col,v:2.1}}
 const mezcla=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const suma=b=>b.reduce((a,c)=>a+c,0)/b.length;
 
 function hacePedido(k){const o={},ini=G.noche===1;if(!bolsa.length)bolsa=mezcla(Object.keys(NS));if(!bolsaB.length)bolsaB=mezcla(Object.keys(NB));
  const t=bolsa.pop();
- let con=mezcla(LLEVA[t]).slice(0,Math.min(4,1+(k>1)+(k>5)+(ini?0:1)));
+ let con=mezcla(LLEVA[t]).slice(0,Math.min(4,1+(k>1)+(k>4&&!ini)+(G.noche>2)));
  con=ING.map(i=>i[0]).filter(i=>con.includes(i));o.sang={k:t,con};
- if(Math.random()<.5)o.papas={s:R([null,'cheddar','ketchup']),sal:ini&&k<3?1:R([1,1,1,1,0,2])};
- if(!(ini&&k<2&&o.papas)&&Math.random()<.7){const b=bolsaB.pop();o.beb={k:b};if(MIX[b]){const p=ini?R(MIX[b].p.slice(0,2)):R(MIX[b].p);o.beb.f=p/100;o.beb.l=p+'/'+(100-p)}}
+ if(Math.random()<.5)o.papas={s:R([null,'cheddar','ketchup']),sal:ini?1:R([1,1,1,1,0,2])};
+ if(!(ini&&o.papas)&&Math.random()<.7){const b=bolsaB.pop();o.beb={k:b};if(MIX[b]){const p=ini?R(MIX[b].p.slice(0,2)):R(MIX[b].p);o.beb.f=p/100;o.beb.l=p+'/'+(100-p)}}
  const seg={pancho:28,chori:36,morci:36,vacio:42,lomo:38,mila:46,pati:38,patinesa:44}[t]+(o.papas?26:0)+(o.beb?18:0);
- return{o,max:seg*Math.max(1.35,2.4-.18*(G.noche-1)-.04*k)}}
+ return{o,max:seg*(nivel()[3]-.03*k)}}
 function llega(){const s=G.fila.indexOf(null);if(s<0||G.lleg>=TOTAL)return;let i;do i=Math.random()*GENTE.length|0;while(ult.includes(i));ult=[i,...ult].slice(0,3);const d=hacePedido(G.lleg++);
- G.fila[s]={p:GENTE[i],o:d.o,frase:R(GENTE[i].f),max:d.max,pac:d.max,e:0,sale:0,animo:0,v:0};G.prox=Math.max(11,29-4*(G.noche-1)-G.lleg*.8);if(!G.cli||G.cli.sale)G.foco=s;if(!G.tut&&Math.random()<.45&&!G.tr.some(v=>v.fr!=null)){const v=pasaAlgo(R(['taxi','auto','moto']),PX[s]);v.v=260;v.x=v.dir>0?PX[s]-330:PX[s]+330;G.fila[s].esp=1.5}bip(520,660)}
-function arranca(tu){audio();Object.assign(G,{fase:'juego',plata:0,n:0,lleg:0,prox:0,ok:0,fila:[null,null,null],foco:0,notas:[],mejor:null,band:[],co:{},listos:[],papas:[],arm:null,prep:null,sel:null,caen:[],humo:[],pal:null,tab:'com',vista:'menu',trago:null,tut:null});bolsa=[];bolsaB=[];vaso=nuevoVaso();liso=nuevoLiso();birra=nuevaBirra();cono=nuevoCono();util='papas';pul=null;$('inicio').hidden=$('fin').hidden=true;if(!tu)llega()}
+ G.fila[s]={p:GENTE[i],o:d.o,frase:R(GENTE[i].f),max:d.max,pac:d.max,e:0,sale:0,animo:0,v:0};G.prox=nivel()[2]-G.lleg*.8;if(!G.cli||G.cli.sale)G.foco=s;if(!G.tut&&Math.random()<.45&&!G.tr.some(v=>v.fr!=null)){const v=pasaAlgo(R(['taxi','auto','moto']),PX[s]);v.v=260;v.x=v.dir>0?PX[s]-330:PX[s]+330;G.fila[s].esp=1.5}bip(520,660)}
+function arranca(tu){audio();TOTAL=nivel()[0];Object.assign(G,{fase:'juego',plata:0,n:0,lleg:0,prox:0,ok:0,fila:[null,null,null],foco:0,notas:[],mejor:null,band:[],co:{},listos:[],papas:[],arm:null,prep:null,sel:null,caen:[],humo:[],pal:null,tab:'com',vista:'menu',trago:null,tut:null});bolsa=[];bolsaB=[];vaso=nuevoVaso();liso=nuevoLiso();birra=nuevaBirra();cono=nuevoCono();util='papas';pul=null;$('inicio').hidden=$('fin').hidden=true;if(!tu)llega()}
 
 // ---------- notas ----------
 const zona=(t,z)=>t<z[0]?cl(1-(z[0]-t)/z[0]*1.5)*100:t<=z[1]?100:cl(1-(t-z[1])/(z[2]-z[1]))*100;
@@ -214,7 +217,7 @@ function listoBirra(){if(birra.b+birra.e<.3)return decir('Está casi vacío',C.r
 function paso(d){G.t+=d;if(G.toast&&(G.toast.v-=d)<=0)G.toast=null;if(G.duda&&(G.duda.v-=d)<=0)G.duda=null;transito(d);G.hum=Math.max(0,G.hum-d);G.sust=Math.max(0,G.sust-d);if(G.fase!=='juego')return;
  G.fila.forEach((c,i)=>{if(!c)return;if(c.esp>0){c.esp-=d;return}if(c.sale){c.sale+=d;if(c.sale>2.3){G.fila[i]=null;G.n++;if(G.foco===i){let m=-1;G.fila.forEach((f,j)=>{if(f&&!f.sale&&(m<0||f.pac<G.fila[m].pac))m=j});if(m>=0)G.foco=m}}return}
   c.e=Math.min(1,c.e+d*2.2);c.v+=d;if(c.e>=1&&!G.tut){c.pac-=d;if(c.pac<=0){c.pac=0;c.animo=-1;c.frase=R(['Me voy enfrente.',`Con vos no vuelvo más, ${yo.nom}.`,'Me salieron canas.']);c.sale=.01;bip(300,220,160)}}});
- if(G.tut&&G.n)return finTut();if(G.n>=TOTAL)return termina();if(!G.tut&&G.lleg<TOTAL){G.prox-=d;if(!G.fila.some(c=>c&&!c.sale))G.prox=Math.min(G.prox,.8);if(G.prox<=0&&G.fila.includes(null))llega()}
+ if(G.tut&&G.n)return finTut();if(G.n>=TOTAL)return termina();if(!G.tut&&G.lleg<TOTAL){G.prox-=d;if(!G.fila.some(c=>c&&!c.sale))G.prox=Math.min(G.prox,1.2);if(G.prox<=0&&G.fila.filter(Boolean).length<maxFila())llega()}
  LG.forEach((id,i)=>{const p=G.co[id];if(!p)return;const z=zonaDe(p);p.l[p.s]+=d;if(G.tut)p.l[p.s]=Math.min(p.l[p.s],z[1]-.2);const t=p.l[p.s];if(t>z[2])G.sust=.4;if(t>z[1]&&Math.random()<d*(t>z[2]?18:7))G.humo.push({a:40+i*80+Math.random()*36-18,b:Y.coc+30,v:1,n:t>z[2]&&id!=='olla'})});
  G.humo=G.humo.filter(h=>(h.v-=d*.9)>0&&((h.b-=d*45),1));
  G.caen=G.caen.filter(p=>{p.v+=d*620;p.b+=p.v*d;if(p.b<p.f)return 1;if(p.j!=null)cae(p.j)});if(G.pal&&(G.pal.t+=d)>2.6)G.pal=null;
