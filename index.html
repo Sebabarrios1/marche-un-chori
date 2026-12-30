@@ -1,10 +1,17 @@
 <!DOCTYPE html>
 <!-- ¡Marche un chori! © 2026 Roberto Sebastián Barrios. Todos los derechos reservados. No se permite copiar, modificar ni republicar este juego sin permiso escrito del autor. -->
 <html lang="es-AR"><head><meta charset="utf-8">
-<title>¡Marche un chori!</title>
-<meta name="description" content="Estás solo en el carribar y se arma fila. Choris, papas, fernet y un perro que te quiere robar la carne. ¿Aguantás la noche?">
+<title>¡Marche un chori! | Juego de carribar argentino, gratis</title>
+<meta name="description" content="Juego gratis para el celular: atendé un carribar argentino, hacé choripanes, papas y fernet, y espantá al perro que te quiere robar la carne.">
+<link rel="canonical" href="https://marche-un-chori.vercel.app/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/icono-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#241241">
 <meta name="author" content="Roberto Sebastián Barrios">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="¡Marche un chori!">
 <meta property="og:locale" content="es_AR">
 <meta property="og:url" content="https://marche-un-chori.vercel.app/">
 <meta property="og:title" content="¡Marche un chori! El juego del carribar">
@@ -14,6 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un carribar argentino de noche, con el cartel ¡Marche un chori!">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "name": "¡Marche un chori!", "alternateName": ["Marche un chori", "Marcheunchori"], "url": "https://marche-un-chori.vercel.app/", "image": "https://marche-un-chori.vercel.app/vista-previa.jpg", "description": "Juego gratis para el celular: atendé un carribar argentino, hacé choripanes, papas y fernet, y espantá al perro que te quiere robar la carne.", "inLanguage": "es-AR", "genre": ["Juego de cocina", "Simulación", "Casual"], "gamePlatform": ["Navegador web", "Celular"], "applicationCategory": "GameApplication", "operatingSystem": "Cualquiera con navegador", "playMode": "SinglePlayer", "datePublished": "2026-12-30", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS"}, "author": {"@type": "Person", "name": "Roberto Sebastián Barrios", "alternateName": "Seba Barrios", "url": "https://www.linkedin.com/in/roberto-sebastian-barrios"}}</script>
 <meta name="claude:search" content="Juego de carribar argentino para el celular. En una misma noche los clientes piden superpancho, choripán, morcipán, hamburguesa, lomito, sánguche de vacío o de milanesa, cono de papas, fernet, americano, cerveza y liso, se arma fila y hay que cocinar a punto, armar solo lo que pidieron y servir antes de que se vayan. Dibujos coloridos de una costanera al anochecer. Juego de cocina contra reloj, de despachar pedidos.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Ranchers&display=swap">
@@ -76,6 +84,7 @@ input:focus-visible{outline:3px solid var(--uva)}
 .rad label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;font-weight:700}
 input[type=range]{padding:0;border:0;background:none;accent-color:var(--mostaza)}
 </style></head><body>
+<noscript><p style="padding:20px;color:#fff">¡Marche un chori! es un juego de carribar argentino y necesita JavaScript para funcionar. <a href="sobre.html" style="color:#ffc53a">Conocé el juego</a>.</p></noscript>
 <canvas id="c" aria-label="Juego de carribar: se maneja tocando la pantalla"></canvas>
 <div class="capa" id="inicio"><div class="cartel">
 <h1>¡Marche un chori!</h1>
@@ -86,7 +95,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--mostaza)
 <div class="dos" id="linea" hidden><button class="sec" id="verrank">Ranking</button><button class="sec" id="cuenta">Entrar con mi cuenta</button></div>
 <button class="sec" id="cero" hidden>Empezar de cero</button>
 <p class="firma"><a href="https://www.linkedin.com/in/roberto-sebastian-barrios" target="_blank" rel="noopener author" aria-label="Hecho por Seba Barrios, ver su LinkedIn">Hecho por Seba Barrios</a></p><p class="chico" style="margin-top:4px">© 2026, todos los derechos reservados. Compartí el link, pero no copies ni republiques el juego.</p>
-<p class="chico" style="margin-top:4px">Muestra bebidas alcohólicas: para mayores de 18.</p>
+<p class="chico" style="margin-top:4px">Muestra bebidas alcohólicas: para mayores de 18. <a href="sobre.html" style="color:inherit">Sobre el juego</a></p>
 </div></div>
 <div class="capa" id="armar" hidden><div class="cartel">
 <h2>Tu carri</h2>
