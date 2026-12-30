@@ -1,6 +1,19 @@
 <!DOCTYPE html>
+<!-- ¡Marche un chori! © 2026 Roberto Sebastián Barrios. Todos los derechos reservados. No se permite copiar, modificar ni republicar este juego sin permiso escrito del autor. -->
 <html lang="es-AR"><head><meta charset="utf-8">
 <title>¡Marche un chori!</title>
+<meta name="description" content="Estás solo en el carribar y se arma fila. Choris, papas, fernet y un perro que te quiere robar la carne. ¿Aguantás la noche?">
+<meta name="author" content="Roberto Sebastián Barrios">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://marche-un-chori.vercel.app/">
+<meta property="og:title" content="¡Marche un chori! El juego del carribar">
+<meta property="og:description" content="Estás solo en el carribar y se arma fila. Choris, papas, fernet y un perro que te quiere robar la carne. ¿Aguantás la noche?">
+<meta property="og:image" content="https://marche-un-chori.vercel.app/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un carribar argentino de noche, con el cartel ¡Marche un chori!">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Juego de carribar argentino para el celular. En una misma noche los clientes piden superpancho, choripán, morcipán, hamburguesa, lomito, sánguche de vacío o de milanesa, cono de papas, fernet, americano, cerveza y liso, se arma fila y hay que cocinar a punto, armar solo lo que pidieron y servir antes de que se vayan. Dibujos coloridos de una costanera al anochecer. Juego de cocina contra reloj, de despachar pedidos.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Ranchers&display=swap">
@@ -71,7 +84,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--mostaza)
 <div class="dos"><button class="sec" id="editar">Personaje y carri</button><button class="sec" id="tuto">Cómo se juega</button></div>
 <div class="dos" id="linea" hidden><button class="sec" id="verrank">Ranking</button><button class="sec" id="cuenta">Entrar con mi cuenta</button></div>
 <button class="sec" id="cero" hidden>Empezar de cero</button>
-<p class="firma">Hecho por Seba Barrios</p>
+<p class="firma">Hecho por Seba Barrios</p><p class="chico" style="margin-top:4px">© 2026, todos los derechos reservados. Compartí el link, pero no copies ni republiques el juego.</p>
 <p class="chico" style="margin-top:4px">Muestra bebidas alcohólicas: para mayores de 18.</p>
 </div></div>
 <div class="capa" id="armar" hidden><div class="cartel">
@@ -175,7 +188,7 @@ function hacePedido(k){const o={},ini=G.noche===1;if(!bolsa.length)bolsa=mezcla(
 function llega(){const s=G.fila.indexOf(null);if(s<0||G.lleg>=TOTAL)return;let i;do i=Math.random()*GENTE.length|0;while(ult.includes(i));ult=[i,...ult].slice(0,3);const d=hacePedido(G.lleg++);
  G.fila[s]={p:GENTE[i],o:d.o,frase:R(GENTE[i].f),max:d.max*multT(),pac:d.max*multT(),e:0,sale:0,animo:0,v:0};G.prox=nivel()[2]-G.lleg*.4;if(!G.cli||G.cli.sale)G.foco=s;if(!G.tut&&Math.random()<.45&&!G.tr.some(v=>v.fr!=null)){const v=pasaAlgo(R(['taxi','auto','moto']),PX[s]);v.v=260;v.x=v.dir>0?PX[s]-330:PX[s]+330;G.fila[s].esp=1.5}bip(520,660)}
 const N_PER=1;
-function imprevisto(n){const a=[];if(n>=N_PER)a.push('perro');if(n>=N_ROB)a.push('robo');if(n>=N_MUG)a.push('insp');const est={[N_PER]:'perro',[N_ROB]:'robo',[N_MUG]:'insp'}[n];if(est)return est;const b=a.filter(e=>e!==PT.ult);return!b.length||Math.random()<.2?null:R(b)}
+function imprevisto(n){const a=[];if(n>=N_PER)a.push('perro');if(n>=N_ROB)a.push('robo');if(n>=N_MUG)a.push('insp');const est={[N_PER]:'perro',[N_ROB]:'robo',[N_MUG]:'insp'}[n];if(est)return est;if(PT.ult!=='perro'&&Math.random()<(n<N_ROB?.5:.43))return'perro';const b=a.filter(e=>e!=='perro'&&e!==PT.ult);return!b.length||Math.random()<.2?null:R(b)}
 function arranca(tu){audio();if(!tu)G.noche=PT.noche;else G.noche=1;TOTAL=nivel()[0];armaLG(tu);const im=tu?null:imprevisto(G.noche);Object.assign(G,{imp:im,pun:[],asp:{},rap:[],rob:null,robT:im==='robo'?35+Math.random()*70:null,per:null,perT:im==='perro'?(G.noche===1?6:18)+Math.random()*(G.noche===1?20:45):null,perN:0,yuyu:0,mug:[],animos:0,rego:0,prev:0,camb:null,sello:0,pausa:0,insp:im==='insp'?50+Math.random()*90:null,ayu:tu?[]:AYU.filter(a=>PT.ayu.includes(a[0])).map(a=>({id:a[0],n:a[1],dur:a[4],o:null,esp:3})),fase:'juego',plata:0,n:0,lleg:0,prox:0,ok:0,fila:[null,null,null],foco:0,notas:[],mejor:null,band:[],co:{},listos:[],papas:[],arm:null,prep:null,sel:null,caen:[],humo:[],pal:null,tab:'com',vista:'menu',trago:null,tut:null});bolsa=[];bolsaB=[];vaso=nuevoVaso();liso=nuevoLiso();birra=nuevaBirra();cono=nuevoCono();util='papas';pul=null;$('inicio').hidden=$('fin').hidden=$('tienda').hidden=true;if(tu)return;if(G.noche>=N_MUG)mancha(0,2);if(PT.tiene.plantas||G.noche>=N_MUG||(G.noche>=N_GAS&&PT.gas<.35))G.prev=1;else llega()}
 
 // ---------- notas ----------

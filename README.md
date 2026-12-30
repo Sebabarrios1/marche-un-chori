@@ -40,4 +40,4 @@ HTML, CSS y JavaScript en un solo archivo. Los gráficos se dibujan en Canvas 2D
 
 El juego muestra bebidas alcohólicas: para mayores de 18.
 
-Hecho por Seba Barrios.
+Hecho por Seba Barrios. © 2026, todos los derechos reservados (ver `LICENSE`).
