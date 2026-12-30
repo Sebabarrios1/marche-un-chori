@@ -84,11 +84,11 @@ const mezcla=a=>{a=[...a];for(let i=a.length;i-->1;){const j=Math.random()*(i+1)
 const suma=b=>b.reduce((a,c)=>a+c,0)/b.length;
 
 function hacePedido(k){const o={},ini=G.noche===1;if(!bolsa.length)bolsa=mezcla(Object.keys(NS));if(!bolsaB.length)bolsaB=mezcla(Object.keys(NB));
- const t=ini&&k<4?['pancho','chori','mila','vacio'][k]:bolsa.pop();
- let con=ini&&k===0?['mostaza','papitas']:ini&&k===1?['chimi']:mezcla(LLEVA[t]).slice(0,Math.min(4,1+(k>1)+(k>5)+(ini?0:1)));
+ const t=bolsa.pop();
+ let con=mezcla(LLEVA[t]).slice(0,Math.min(4,1+(k>1)+(k>5)+(ini?0:1)));
  con=ING.map(i=>i[0]).filter(i=>con.includes(i));o.sang={k:t,con};
- if(ini&&k<4?k===1||k===3:Math.random()<.5)o.papas={s:k===1&&ini?null:R([null,'cheddar','ketchup'])};
- if(ini&&k<4?k!==1:Math.random()<.7){const b=ini&&k===0?'liso':ini&&k===2?'birra':ini&&k===3?'fernet':bolsaB.pop();o.beb={k:b};if(MIX[b]){const p=ini?R(MIX[b].p.slice(0,2)):R(MIX[b].p);o.beb.f=p/100;o.beb.l=p+'/'+(100-p)}}
+ if(Math.random()<.5)o.papas={s:R([null,'cheddar','ketchup'])};
+ if(!(ini&&k<2&&o.papas)&&Math.random()<.7){const b=bolsaB.pop();o.beb={k:b};if(MIX[b]){const p=ini?R(MIX[b].p.slice(0,2)):R(MIX[b].p);o.beb.f=p/100;o.beb.l=p+'/'+(100-p)}}
  const seg={pancho:28,chori:36,morci:36,vacio:42,lomo:38,mila:46,pati:38,patinesa:44}[t]+(o.papas?26:0)+(o.beb?18:0);
  return{o,max:seg*Math.max(1.35,2.4-.18*(G.noche-1)-.04*k)}}
 function llega(){const s=G.fila.indexOf(null);if(s<0||G.lleg>=TOTAL)return;let i;do i=Math.random()*GENTE.length|0;while(ult.includes(i));ult=[i,...ult].slice(0,3);const d=hacePedido(G.lleg++);
