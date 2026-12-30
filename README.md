@@ -19,6 +19,7 @@ Juego de carribar argentino para el navegador, pensado para el celular. Llegan c
 - Alegría del puesto, plantitas, garrafa, limpieza, bromatología y ayudantes
 - Nota del 1 al 10 por noche: precisión, rapidez y clientes atendidos. El ranking semanal suma las noches aprobadas y el histórico guarda la mejor nota
 - Un imprevisto por noche: un perro que quiere la carne de la plancha, un ladrón que se espanta a chorizazos o bromatología
+- Pedidos por celular desde la noche 7, con Chorivolando, una app de reparto inventada
 
 ## Cómo correrlo
 
