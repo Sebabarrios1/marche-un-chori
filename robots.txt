@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marche-un-chori.vercel.app/sitemap.xml
+Sitemap: https://www.marcheunchori.com.ar/sitemap.xml

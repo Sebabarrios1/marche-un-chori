@@ -3,7 +3,7 @@
 <html lang="es-AR"><head><meta charset="utf-8">
 <title>¡Marche un chori! | Juego de carribar argentino, gratis</title>
 <meta name="description" content="Juego gratis para el celular: atendé un carribar argentino, hacé choripanes, papas y fernet, y espantá al perro que te quiere robar la carne.">
-<link rel="canonical" href="https://marche-un-chori.vercel.app/">
+<link rel="canonical" href="https://www.marcheunchori.com.ar/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icono-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/icono-180.png">
@@ -13,15 +13,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="¡Marche un chori!">
 <meta property="og:locale" content="es_AR">
-<meta property="og:url" content="https://marche-un-chori.vercel.app/">
+<meta property="og:url" content="https://www.marcheunchori.com.ar/">
 <meta property="og:title" content="¡Marche un chori! El juego del carribar">
 <meta property="og:description" content="Estás solo en el carribar y se arma fila. Choris, papas, fernet y un perro que te quiere robar la carne. ¿Aguantás la noche?">
-<meta property="og:image" content="https://marche-un-chori.vercel.app/vista-previa.jpg">
+<meta property="og:image" content="https://www.marcheunchori.com.ar/vista-previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un carribar argentino de noche, con el cartel ¡Marche un chori!">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "name": "¡Marche un chori!", "alternateName": ["Marche un chori", "Marcheunchori"], "url": "https://marche-un-chori.vercel.app/", "image": "https://marche-un-chori.vercel.app/vista-previa.jpg", "description": "Juego gratis para el celular: atendé un carribar argentino, hacé choripanes, papas y fernet, y espantá al perro que te quiere robar la carne.", "inLanguage": "es-AR", "genre": ["Juego de cocina", "Simulación", "Casual"], "gamePlatform": ["Navegador web", "Celular"], "applicationCategory": "GameApplication", "operatingSystem": "Cualquiera con navegador", "playMode": "SinglePlayer", "datePublished": "2026-12-30", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS"}, "author": {"@type": "Person", "name": "Roberto Sebastián Barrios", "alternateName": "Seba Barrios", "url": "https://www.linkedin.com/in/roberto-sebastian-barrios"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "name": "¡Marche un chori!", "alternateName": ["Marche un chori", "Marcheunchori"], "url": "https://www.marcheunchori.com.ar/", "image": "https://www.marcheunchori.com.ar/vista-previa.jpg", "description": "Juego gratis para el celular: atendé un carribar argentino, hacé choripanes, papas y fernet, y espantá al perro que te quiere robar la carne.", "inLanguage": "es-AR", "genre": ["Juego de cocina", "Simulación", "Casual"], "gamePlatform": ["Navegador web", "Celular"], "applicationCategory": "GameApplication", "operatingSystem": "Cualquiera con navegador", "playMode": "SinglePlayer", "datePublished": "2026-12-30", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ARS"}, "author": {"@type": "Person", "name": "Roberto Sebastián Barrios", "alternateName": "Seba Barrios", "url": "https://www.linkedin.com/in/roberto-sebastian-barrios"}}</script>
 <meta name="claude:search" content="Juego de carribar argentino para el celular. En una misma noche los clientes piden superpancho, choripán, morcipán, hamburguesa, lomito, sánguche de vacío o de milanesa, cono de papas, fernet, americano, cerveza y liso, se arma fila y hay que cocinar a punto, armar solo lo que pidieron y servir antes de que se vayan. Dibujos coloridos de una costanera al anochecer. Juego de cocina contra reloj, de despachar pedidos.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Ranchers&display=swap">
@@ -760,7 +760,7 @@ const juega=()=>!visto.tut?empiezaTut():PT.noche>1?abreTienda():arranca();pintaI
 $('jugar').onclick=()=>{audio();visto.yo?juega():abreEditor(juega)};$('editar').onclick=()=>abreEditor(null);$('tuto').onclick=()=>{audio();empiezaTut()};
 function tarjeta(){const c=document.createElement('canvas');c.width=1080;c.height=1350;conCtx(c.getContext('2d'),()=>{x.fillStyle='#2b1552';x.fillRect(0,0,1080,1350);x.save();x.translate(0,200);carrito(1080,608,1);x.restore();for(let i=0;i<12;i++){x.fillStyle=i%2?'#fff4dc':yo.toldo;x.beginPath();x.moveTo(i*90,0);x.lineTo(i*90+90,0);x.lineTo(i*90+90,50);x.arc(i*90+45,50,45,0,PI);x.fill()}
  tx('¡Marche un chori!',540,152,84,'#ffc53a','center',1,1000);x.fillStyle='#fff4dc';x.fillRect(0,808,1080,542);x.fillStyle=C.rojo;x.fillRect(0,808,1080,12);tx(G.res.r,540,886,66,C.rojo,'center',1,1000);tx(f1(G.puntos/100),540,1012,190,C.uva,'center',1,1000);tx(`Noche ${G.noche} · ${G.ok} de ${TOTAL} clientes · ${plata(G.plata)}`,540,1122,38,C.tinta,'center',0,1000);if(G.mejor)tx(`Lo mejor: ${G.mejor.n} (${f1(G.mejor.q/10)})`,540,1172,34,'#7a4a6a','center',0,1000);
- rr(290,1208,500,72,36,C.rojo);tx('¿Me ganás?',540,1246,42,'#fff','center',1);const u=/vercel|chori|github|netlify/.test(location.hostname)?location.host+'  ·  ':'';tx(u+'Hecho por Seba Barrios',540,1316,27,'#7a4a6a','center',0,1020)});return c}
+ rr(290,1208,500,72,36,C.rojo);tx('¿Me ganás?',540,1246,42,'#fff','center',1);const u=/vercel|chori|github|netlify/.test(location.hostname)?location.host.replace('www.','')+'  ·  ':'';tx(u+'Hecho por Seba Barrios',540,1316,27,'#7a4a6a','center',0,1020)});return c}
 let urlF;$('compartir').onclick=()=>tarjeta().toBlob(async b=>{if(!b)return;const f=new File([b],'marche-un-chori.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:G.texto});return}}catch(e){if(e.name==='AbortError')return}if(urlF)URL.revokeObjectURL(urlF);urlF=URL.createObjectURL(b);$('img').src=urlF;$('baja').href=urlF;$('baja').style.display=/claude/.test(location.hostname)?'none':'';$('foto').hidden=false},'image/png');
 $('cerrar').onclick=()=>$('foto').hidden=true;
 
