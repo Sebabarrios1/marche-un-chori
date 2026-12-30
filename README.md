@@ -18,7 +18,7 @@ Juego de carribar argentino para el navegador, pensado para el celular. Llegan c
 - Cuenta opcional con Google, partida en la nube y ranking semanal e histórico
 - Alegría del puesto, plantitas, garrafa, limpieza, bromatología y ayudantes
 - Nota del 1 al 10 por noche: precisión, rapidez y clientes atendidos
-- Un ladrón que se espanta a chorizazos
+- Un imprevisto por noche: un perro que quiere la carne de la plancha, un ladrón que se espanta a chorizazos o bromatología
 
 ## Cómo correrlo
 
