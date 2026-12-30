@@ -4,9 +4,15 @@ Juego de carribar argentino para el navegador, pensado para el celular. Llegan c
 
 ## Menú
 
-- **Comida:** choripán, morcipán, vacío, lomito, milanesa, pati, patinesa y superpancho
-- **Papas:** cono solo, con cheddar o con kétchup
-- **Bebida:** fernet, Gancia, birra de 500 y liso
+- **Comida:** choripán, morcipán, vacío, lomito, milanesa, hamburguesa común o rebozada y superpancho
+- **Papas:** cono con sal, solo, con cheddar o con kétchup
+- **Bebida:** fernet, americano, birra de 500 y liso
+
+## Qué tiene
+
+- Tutorial jugable, que se puede saltear
+- Personaje y carri personalizables
+- Imagen del resultado para compartir
 
 ## Cómo correrlo
 
@@ -22,8 +28,9 @@ HTML, CSS y JavaScript en un solo archivo. Los gráficos se dibujan en Canvas 2D
 
 ## Próximos pasos
 
-- Imagen del resultado para compartir
 - Mejoras del carri con la plata de la caja
 - Otros lugares del país, con su propio menú y estética
 
 El juego muestra bebidas alcohólicas: para mayores de 18.
+
+Hecho por Seba Barrios.
