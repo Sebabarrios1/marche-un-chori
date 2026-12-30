@@ -16,7 +16,9 @@ Juego de carribar argentino para el navegador, pensado para el celular. Llegan c
 - Radio con cinco géneros y diez temas originales, tocados con Web Audio
 - Progreso guardado en el dispositivo y tienda de mejoras
 - Cuenta opcional con Google, partida en la nube y ranking semanal e histórico
-- Alegría del puesto, plantitas, garrafa, limpieza y ayudantes
+- Alegría del puesto, plantitas, garrafa, limpieza, bromatología y ayudantes
+- Nota del 1 al 10 por noche: precisión, rapidez y clientes atendidos
+- Un ladrón que se espanta a chorizazos
 
 ## Cómo correrlo
 
