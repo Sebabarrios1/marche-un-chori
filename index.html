@@ -110,6 +110,9 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--mostaza)
 <div class="pest"><button data-t="semana" aria-pressed="true">Esta semana</button><button data-t="historico" aria-pressed="false">Histórico</button></div>
 <p id="rmsg" role="status"></p><p class="chico" id="rinfo" style="margin:0 0 10px"></p><div id="rlista"></div><div id="rcuenta"></div>
 <div class="pie"><button id="rvolver">Volver</button></div></div></div>
+<div class="capa" id="nove" hidden role="dialog" aria-labelledby="ntit"><div class="cartel"><h2 id="ntit">¡Hay un montón de cosas nuevas!</h2>
+<p>Jefes finales, mosquitos, olas de calor, un viaje y la cancha, con partido y todo.</p><p>Si empezás de cero, las vas viendo de a una. Perdés la plata y las mejoras, pero <b>tus notas del ranking quedan guardadas</b>.</p>
+<button id="nsigo">Seguir mi partida</button><button class="sec" id="ncero">Empezar de cero</button></div></div>
 <div class="capa" id="pausa" hidden><div class="cartel"><h2>Pausa</h2><p id="pmsg"></p>
 <button id="seguir">Seguir</button><div class="dos"><button class="sec" id="pradio">Radio</button><button class="sec" id="psonido"></button></div>
 <button class="lin" id="psalir">Salir de esta noche</button></div></div>
@@ -156,8 +159,9 @@ const GENTE=[
  {n:'El cuñado',piel:'#a9693f',pelo:'#1d1312',est:'corto',ropa:'#c7392f',big:1,f:['Hoy invita mi cuñado.','Buenas, ¿qué hay de rico?']}];
 // ---------- partida guardada ----------
 // lugar: en qué parada está; nl: noche en ese lugar; ap: noches con 7 o más ahí; sello: mejor nota de cada lugar
-const PT0=()=>({noche:1,caja:0,tiene:{},seca:0,gas:1,repu:1,ayu:[],lugar:0,nl:1,ap:0,sello:{}});let PT=PT0();
-const migra=g=>{const p={...PT0(),...g};if(g.ap==null){p.nl=g.noche;p.ap=Math.min(5,g.noche-1)}return p};
+const PT0=()=>({noche:1,caja:0,tiene:{},seca:0,gas:1,repu:1,ayu:[],lugar:0,nl:1,ap:0,sello:{},v:2});let PT=PT0();
+// v: 1 si la partida es anterior a la gira (se le ofrece seguir o empezar de cero); ini: cuándo se empezó de cero
+const migra=g=>{const p={...PT0(),...g};p.v=g.v||(g.lugar?2:1);if(g.ap==null){p.nl=g.noche;p.ap=Math.min(5,g.noche-1)}return p};
 const LUGARES=[
  {n:'La costanera',c:'Santa Fe',m:[-60.7,-31.6],com:['chori','pancho','pati','patinesa','mila','lomo'],beb:['fernet','gancia','birra','liso'],d:'Choripán, superpancho, hamburguesas, mila, lomito y conos de papas'},
  {n:'La cancha',c:'Santa Fe',m:[-60.7,-31.6],com:['chori','morci','vacio','bondi','torta'],beb:['fernet','birra'],d:'Choripán por tandas, morcipán, vacío, bondiola y torta asada'},
@@ -354,8 +358,13 @@ function pintaT(){$('cajat').textContent='Caja: '+plata(PT.caja);$('avisot').tex
 $('lista').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;audio();if(b.dataset.v){$('tienda').hidden=true;return b.dataset.v==='jefe'?jefeBurger(1,PT.lugar?1:0):abreMapa()}if(b.dataset.c){const it=TIENDA.find(t=>t[0]===b.dataset.c),nv=it[0]==='repuesto'?0:PT.tiene[it[0]]||0,p=it[3][nv];if(!p||p>PT.caja)return;PT.caja-=p;if(it[0]==='repuesto')PT.repu++;else PT.tiene[it[0]]=nv+1;if(it[0]==='plantas')PT.seca=0;avisoT=`¡Listo! ${it[1]}.`}
  else{const a=AYU.find(t=>t[0]===b.dataset.a),i=PT.ayu.indexOf(a[0]);if(i>=0){PT.ayu.splice(i,1);PT.caja+=a[3];avisoT=`${a[1]} se queda en casa.`}else{if(a[3]>PT.caja)return;PT.ayu.push(a[0]);PT.caja-=a[3];avisoT=`${a[1]} viene esta noche.`}}bip(660,880);guardaP();const y=$('tienda').scrollTop;pintaT();$('tienda').scrollTop=y};
 $('abrir').onclick=()=>{$('tienda').hidden=true;arranca()};
-let seguro=0;$('cero').onclick=()=>{if(!seguro){seguro=1;$('cero').textContent='¿Seguro? Se borra todo. Tocá otra vez';return}seguro=0;PT=PT0();try{localStorage.removeItem('carri-caja')}catch(e){}guardaP();G.noche=1;pintaInicio()};
-function pintaInicio(){const s=PT.noche>1;$('cero').hidden=!s;$('cero').textContent='Empezar de cero';$('jugar').textContent=s?`Seguir: noche ${PT.noche}`:'Abrir el carri'}
+// empezar de cero borra plata y mejoras, pero no las notas del ranking (van aparte, en mj)
+function deCero(){PT={...PT0(),ini:Date.now()};for(const k of['lad','mos','cola','pel'])delete visto[k];guarda();try{localStorage.removeItem('carri-caja')}catch(e){}guardaP();G.noche=1;pintaInicio()}
+let seguro=0;$('cero').onclick=()=>{if(!seguro){seguro=1;$('cero').textContent='¿Seguro? Perdés la plata y las mejoras, no el ranking. Tocá otra vez';return}deCero()};
+let seguroN=0;function novedad(){const v=PT.v===1&&PT.noche>1;$('nove').hidden=!v;if(!v)return;seguroN=0;$('nsigo').textContent=`Seguir en la noche ${PT.noche}`;$('ncero').textContent='Empezar de cero'}
+$('nsigo').onclick=()=>{PT.v=2;guardaP();novedad()};
+$('ncero').onclick=()=>{if(!seguroN){seguroN=1;$('ncero').textContent=PT.caja>0?`¿Seguro? Perdés ${plata(PT.caja)} y tus mejoras. Tocá otra vez`:'¿Seguro? Perdés tus mejoras. Tocá otra vez';return}deCero();novedad()};
+function pintaInicio(){seguro=0;const s=PT.noche>1;$('cero').hidden=!s;$('cero').textContent='Empezar de cero';$('jugar').textContent=s?`Seguir: noche ${PT.noche}`:'Abrir el carri'}
 // ---------- antes de abrir ----------
 function tareas(){const t=[];if(hay('plantas')&&!G.rego)t.push('regá las plantitas');if(conMug()&&suciedad()>.08)t.push('limpiá el mostrador');if(conGas()&&PT.gas<.35)t.push('cambiá la garrafa');return t}
 function abrePuesto(){G.prev=0;if(hay('plantas')){PT.seca=G.rego?0:PT.seca+1;if(PT.seca>1)decir('Las plantitas se están marchitando',C.rojo)}guardaP();llega()}
@@ -780,7 +789,7 @@ for(const k of['nom','carri'])$(k).oninput=()=>{yoD[k]=$(k).value.replace(/\s+/g
 let vaA=null;function abreEditor(sig){vaA=sig;$('nom').value=yoD.nom;$('carri').value=yoD.carri;pintaOps();$('inicio').hidden=true;$('armar').hidden=false}
 $('azaroso').onclick=()=>{for(const[k,,n]of OPS)yoD[k]=Math.random()*n|0;if(yoD.barba&&yoD.est===2)yoD.barba=0;yoD.nom=R(NOMS);yoD.carri=R(CARRIS);$('nom').value=yoD.nom;$('carri').value=yoD.carri;pintaOps();guarda()};
 $('hecho').onclick=()=>{audio();yoD.nom=yoD.nom.trim()||R(NOMS);yoD.carri=yoD.carri.trim()||R(CARRIS);visto.yo=1;guarda();if(ses)subeCarri().then(subeP).catch(()=>{});$('armar').hidden=true;if(vaA)vaA();else{$('inicio').hidden=false;pintaInicio()}};
-const juega=()=>!visto.tut?empiezaTut():PT.noche>1?abreTienda():arranca();pintaInicio();
+const juega=()=>!visto.tut?empiezaTut():PT.noche>1?abreTienda():arranca();pintaInicio();novedad();
 $('jugar').onclick=()=>{audio();visto.yo?juega():abreEditor(juega)};$('editar').onclick=()=>abreEditor(null);$('tuto').onclick=()=>{audio();empiezaTut()};
 function tarjeta(){const c=document.createElement('canvas');c.width=1080;c.height=1350;conCtx(c.getContext('2d'),()=>{x.fillStyle='#2b1552';x.fillRect(0,0,1080,1350);x.save();x.translate(0,200);carrito(1080,608,1);x.restore();for(let i=0;i<12;i++){x.fillStyle=i%2?'#fff4dc':yo.toldo;x.beginPath();x.moveTo(i*90,0);x.lineTo(i*90+90,0);x.lineTo(i*90+90,50);x.arc(i*90+45,50,45,0,PI);x.fill()}
  tx('¡Marche un chori!',540,152,84,'#ffc53a','center',1,1000);x.fillStyle='#fff4dc';x.fillRect(0,808,1080,542);x.fillStyle=C.rojo;x.fillRect(0,808,1080,12);tx(G.res.r,540,886,66,C.rojo,'center',1,1000);tx(f1(G.puntos/100),540,1012,190,C.uva,'center',1,1000);tx(`Noche ${G.noche} · ${G.ok} de ${TOTAL} clientes · ${plata(G.plata)}`,540,1122,38,C.tinta,'center',0,1000);if(G.mejor)tx(`Lo mejor: ${G.mejor.n} (${f1(G.mejor.q/10)})`,540,1172,34,'#7a4a6a','center',0,1000);
@@ -1125,7 +1134,7 @@ async function entraG(b){const di=t=>{if(b){b.textContent=t}};if(/Instagram|FBAN
 const aspecto=()=>{const o={};for(const[k]of OPS)o[k]=yoD[k];o.patria=PT.tiene.patria?1:0;return o};
 let nomMal=0;async function subeCarri(){if(!ses)return;try{await rpc('guardar_carri',{p_nombre:(yoD.nom||'Jefe').slice(0,12),p_carri:(yoD.carri||'El Chori Feliz').slice(0,18),p_aspecto:aspecto()});nomMal=0}catch(e){nomMal=/nombre_no/.test(e.message)?1:nomMal;throw e}}
 let tSube=0;function subeP(){if(!ses)return;clearTimeout(tSube);tSube=setTimeout(async()=>{try{await sb.from('partidas').upsert({user_id:ses.user.id,datos:{...PT,yo:yoD},actualizado:new Date().toISOString()})}catch(e){}},1500)}
-async function sincro(){try{const{data,error}=await sb.from('partidas').select('datos').maybeSingle();if(error)throw error;const d=data?.datos,libre=G.fase!=='juego';if(d&&d.noche>PT.noche&&libre){const{yo:y,...p}=d;PT=migra(p);if(y)yoD={...yoD,...y};visto.yo=visto.tut=1;guarda();try{localStorage.setItem('carri-partida',JSON.stringify(PT))}catch(e){}SP.clear();pintaInicio()}else subeP();
+async function sincro(){try{const{data,error}=await sb.from('partidas').select('datos').maybeSingle();if(error)throw error;const d=data?.datos,libre=G.fase!=='juego';const di=d?.ini||0,pi=PT.ini||0;if(d&&(di>pi||di===pi&&d.noche>PT.noche)&&libre){const{yo:y,...p}=d;PT=migra(p);if(y)yoD={...yoD,...y};visto.yo=visto.tut=1;guarda();try{localStorage.setItem('carri-partida',JSON.stringify(PT))}catch(e){}SP.clear();pintaInicio();novedad()}else if(!d||di<=pi)subeP();
   await subeCarri();await subeMejor()}catch(e){}pintaCuenta();if(!$('rank').hidden)abreRank();else if(!$('fin').hidden)pintaInv()}
 let subiendo=0;async function subeMejor(){if(!ses||subiendo||mj.s!==lun()||!mj.q.length)return;subiendo=1;const M=mj;try{const n=await rpc('registrar_noches',{p:M.q.slice(0,15)});M.q.splice(0,Math.max(1,+n||0));guardaM()}finally{subiendo=0}}
 const guardaM=()=>{try{localStorage.setItem('carri-mejor',JSON.stringify(mj))}catch(e){}};
@@ -1143,7 +1152,7 @@ async function pieCuenta(){const D=$('rcuenta');D.textContent='';if(ses){const q
 for(const b of document.querySelectorAll('.pest button'))b.onclick=()=>abreRank(b.dataset.t);
 $('verrank').onclick=()=>abreRank('semana');$('cuenta').onclick=()=>ses?abreRank():entraG($('cuenta'));$('rvolver').onclick=()=>{$('rank').hidden=true};
 if(CON){pintaCuenta();let hs=0;try{hs=!!localStorage.getItem('carri-sesion')}catch(e){}if(hs||/[?&](code|error)=/.test(location.search))traeSB().then(async()=>{await sb.auth.getSession();if(/[?&](code|error)=/.test(location.search))history.replaceState(null,'',location.pathname)}).catch(()=>{})}
-window.juego={jefeChori,frotaJ,sirve:c=>servir(c),cambiaPar,colado,pelotazo,tablazo,cuchillo,abreMapa,ganaViaje,migra,LUGARES,jefeBurger,lanzaJ,arranca,abreTienda,TIENDA,PT0,guarda,mosquitos,ojota,calorN,hacePedido,pico,ayuHace,pideRep,acepta,embolsa,falta,busca,perro,espanta,imprevisto,nivel,robo,tira,puntaje,flojo,f1,f2,get ses(){return ses},get mj(){return mj},cara,SP,get CAL(){return CAL},get PT(){return PT},guardaP,alegria,suciedad,multP,multT,mancha,tareas,abrePuesto,fuego,cxL,get LG(){return LG},RAD,EMIS,RITMO,GAN,FORMA,orquesta,visto,yoD,pasoTut,tarjeta,G,get liso(){return liso},get vaso(){return vaso},get birra(){return birra},get cono(){return cono},get Y(){return Y},get S(){return S},get H(){return H},my,falta,suma};
+window.juego={novedad,jefeChori,frotaJ,sirve:c=>servir(c),cambiaPar,colado,pelotazo,tablazo,cuchillo,abreMapa,ganaViaje,migra,LUGARES,jefeBurger,lanzaJ,arranca,abreTienda,TIENDA,PT0,guarda,mosquitos,ojota,calorN,hacePedido,pico,ayuHace,pideRep,acepta,embolsa,falta,busca,perro,espanta,imprevisto,nivel,robo,tira,puntaje,flojo,f1,f2,get ses(){return ses},get mj(){return mj},cara,SP,get CAL(){return CAL},get PT(){return PT},guardaP,alegria,suciedad,multP,multT,mancha,tareas,abrePuesto,fuego,cxL,get LG(){return LG},RAD,EMIS,RITMO,GAN,FORMA,orquesta,visto,yoD,pasoTut,tarjeta,G,get liso(){return liso},get vaso(){return vaso},get birra(){return birra},get cono(){return cono},get Y(){return Y},get S(){return S},get H(){return H},my,falta,suma};
 const h=window.claude?.hot,ini=d=>{requestAnimationFrame(cuadro)};
 h?.snapshot?.(()=>({noche:G.noche}));h?.ready?h.ready(ini):ini(h?.data);
 }
