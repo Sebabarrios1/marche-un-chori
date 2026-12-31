@@ -21,6 +21,7 @@ const P=[
  ['La cancha: ganó el Chimi','Nuevo. La salida con hambre',['Salen todos juntos y contentos.','Tienen que pedir más tandas grandes.'],9,{plancha:1},()=>alFinal([2,0]),0,1],
  ['La cancha: perdió el Chimi','Nuevo. La salida amargada',['Salen con pedidos más chicos.','Si te sale muy bien, dejan más propina. Si no, no perdés nada.'],9,{plancha:1},()=>alFinal([0,1]),0,1],
  ['La cancha: ¡cuidado!','Nuevo. El pelotazo',['Tocá la pelota para devolverla de un tablazo.','Repetila y deslizá el dedo sobre la pelota: la pinchás con el cuchillo.','Repetila sin hacer nada y mirá qué pasa.'],9,{},()=>{G.pelN=1;J.pelotazo()},0,1],
+ ['La cancha: el pogo','Nuevo. Solo de fondo',['Pasa una banda saltando por atrás de los clientes.','No hay que hacer nada: es para mirar. También sale después de cada gol.'],9,{},()=>{G.pogT=0},0,1],
  ['La cancha: se cuela uno','Nuevo. Mandalo al fondo',['Se mete un hincha entre la gente.','Tocalo antes de que los demás se cansen.'],9,{},()=>J.colado(),0,1],
  ['Jefe final: la hamburguesa','Doble Furia, el jefe de la costanera',['Tocala para tirarle comida.','Cuando ataca, apretá la mitad de abajo y mové la tabla para cubrirte de los pepinos y del kétchup.','Después de atacar queda cansada: ahí cada golpe vale doble.','Tenés cinco corazones. A mitad de vida se enoja y ataca más rápido.'],7,{},()=>J.jefeBurger(),2],
  ['Mosquitos','Los espantás a ojotazos',['Aparecen tres mosquitos arriba de la cocina.','Tocá cada uno para tirarle una ojota.'],3,{},()=>J.mosquitos()],
