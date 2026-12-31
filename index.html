@@ -914,21 +914,23 @@ function lanzaJ(a,b){const q=G.jefe;if(!q||q.esp>0||/entra|gana|pierde/.test(q.e
 function golpeJ(a,b){const q=G.jefe;if(q.sac>.25||q.e==='pierde')return;q.vi--;q.sac=.45;q.man.push({x:a,y:b,r:34+Math.random()*16,v:3.2,k:q.at==='pepino'?'#6f9a35':q.tp?'#8a3a1c':'#c4261c',s:Math.random()*20|0});bip(190,140,100);try{navigator.vibrate&&navigator.vibrate(70)}catch(e){}if(q.vi<=0){pul=null;pasaJ('pierde')}}
 const cubre=(q,a,w)=>q.cub&&Math.abs(q.tx-a)<w;
 function pasoJefe(d){const q=G.jefe;q.t+=d;q.esp-=d;q.gp=Math.max(0,q.gp-d);q.sac=Math.max(0,q.sac-d);q.fx=Math.max(0,(q.fx||0)-d);
- if(pul&&pul.k==='tabla'){q.cub=1;q.tx+=(cl(pul.x,54,346)-q.tx)*cl(d*26)}else q.cub=0;q.ct=q.cub?q.ct+d:0;q.blo=q.blo.filter(m=>(m.v-=d/9)>.12);q.alt=lp(q.alt,q.cub,cl(d*18));
+ if(pul&&pul.k==='tabla'){q.cub=1;q.tx+=(cl(pul.x,54,346)-q.tx)*cl(d*26)}else q.cub=0;q.ct=q.cub?q.ct+d:0;q.blo=q.blo.filter(m=>(m.v-=d/14)>.12);q.alt=lp(q.alt,q.cub,cl(d*18));
  q.man=q.man.filter(m=>(m.v-=d)>0);q.num=q.num.filter(m=>(m.v-=d)>0);const by=bocaJ(q)[1]-26,f=furJ(q);
  q.tiros=q.tiros.filter(t=>{t.u+=d/.28;if(t.u<1)return 1;if(q.v>0&&Math.abs(t.x-q.x)<92&&t.y>by-66){const n=q.e==='cansada'?2:1;q.v-=n;q.gol++;q.gp=.16;q.num.push({x:t.x,y:t.y,v:.6,n});bip(n>1?520:320,n>1?780:420);if(!q.fur&&furJ(q)&&q.v>0){q.fur=1;q.fx=1.5;bip(220,180,240,160)}if(q.v<=0){pul=null;q.bal=[];pasaJ('gana');bip(523,659,784,1046,1318)}}else bip(170);return 0});
  if(q.e==='entra'){if(q.t>2.8)pasaJ('libre');return}
  if(q.e==='gana'||q.e==='pierde')return;
  if(q.e==='libre'){q.mv+=d*(f?1.9:1.25);q.x+=(200+Math.sin(q.mv)*96-q.x)*cl(d*5);if(q.n?q.t>(f?1.9:2.6):q.gol>=3||q.t>10){if(q.tp){const L=JEFE[1].at;let a;do a=q.n<3?L[q.n]:R(L);while(q.n>2&&a===q.ul);q.ul=q.at=a}else q.at=q.n<2?['pepino','ketchup'][q.n]:q.at==='pepino'?(Math.random()<.75?'ketchup':'pepino'):(Math.random()<.75?'pepino':'ketchup');q.ph=Math.random()<.5?0:PI;pasaJ('aviso');bip(260,330)}return}
  if(q.e==='aviso'){q.x+=(200-q.x)*cl(d*4);if(q.t>(q.n<2+q.tp?1.35:f?.75:.95)){pasaJ('ataca');q.ex=100+Math.random()*200;q.golp=0;q.mar=0;q.fal=q.n?f?7:5:3;q.iv=0;q.ux=200;q.moj=0;q.dur=f?3.6:2.8}return}
- if(q.e==='ataca'){if(q.at==='chimi'){if(!q.golp){q.golp=1;const b=Y.bar,L=[[95,b-120],[300,b-150],[205,b-70],[90,SYJ()-50],[310,SYJ()-70],[200,SYJ()-10]];q.blo=L.slice(0,f?6:5).map(([a,c],i)=>({x:a+(Math.random()-.5)*50,y:c+(Math.random()-.5)*30,r:50+Math.random()*16,v:1,s:i*4}));bip(190,150,230,120)}if(q.t>1.5){q.at='rodaja';q.t=0;q.iv=.1;q.fal=f?5:4;q.sucio=1}}
+ if(q.e==='ataca'){if(q.at==='chimi'){if(!q.golp){q.golp=1;q.iv=0;const b=Y.bar,y=SYJ();q.pen=mezcla([[70,b-140],[165,b-165],[260,b-140],[345,b-160],[110,b-60],[215,b-75],[320,b-55],[60,y-70],[175,y-85],[290,y-60],[350,y+10],[115,y+15],[225,y+25]]).slice(0,f?13:11)}
+   q.iv-=d;if(q.pen.length&&q.iv<=0){q.iv=.07;const[a,c]=q.pen.pop();q.blo.push({x:a+(Math.random()-.5)*36,y:c+(Math.random()-.5)*26,r:62+Math.random()*20,v:1,s:Math.random()*24|0});bip(170+Math.random()*80)}
+   if(q.t>2.3){q.at='rodaja';q.t=0;q.iv=.1;q.fal=f?5:4;q.sucio=1}}
   else if(q.at==='embiste'){const T=f?.85:1.05;q.x+=(q.ex-q.x)*cl(d*7);if(q.t>=T&&!q.golp){q.golp=1;q.gt=0;if(cubre(q,q.ex,84)){q.mar=q.ct<.6?1:0;q.fx2=.5;bip(...(q.mar?[640,880,1180]:[420,360]));if(q.mar)G.animos=cl(G.animos+2,-30,30)}else{golpeJ(q.ex,SYJ()+10);q.dio=1;if(q.e==='pierde')return}}if(q.golp&&(q.gt+=d)>.45){if(q.dio){q.dio=0;q.n++;pasaJ('libre')}else pasaJ('cansada')}}
   else if(q.at==='rodaja'){q.iv-=d;if(q.fal>0&&q.iv<=0){let a;do a=104+Math.random()*192;while(Math.abs(a-q.ux)<46);q.ux=a;q.fal--;q.iv=q.n?f?.8:1.05:1.5;const T=q.n?f?1:1.2:1.65;for(const l of[-1,1])q.bal.push({x:a+l*46,x0:q.x,u:0,T,k:1});bip(360,300)}if(!q.fal&&!q.bal.length)pasaJ('cansada')}
   else if(q.at==='pepino'){q.iv-=d;if(q.fal>0&&q.iv<=0){let a;do a=60+Math.random()*280;while(Math.abs(a-q.ux)<60||Math.abs(a-q.ux)>210);q.ux=a;q.fal--;q.iv=q.n?f?.56:.78:1.25;q.bal.push({x:a,x0:q.x,u:0,T:q.n?f?.95:1.15:1.6});bip(360,300)}if(!q.fal&&!q.bal.length)pasaJ('cansada')}
   else{q.kx=200+Math.sin(q.ph+q.t*(f?2.5:1.8))*128;if(q.t>.3){if(cubre(q,q.kx,56))q.moj=Math.max(0,q.moj-d);else if((q.moj+=d)>.5){q.moj=0;golpeJ(q.kx,SYJ()+30);if(!G.jefe||q.e==='pierde')return}}if(q.t>q.dur)pasaJ('cansada')}}
  if(q.e==='cansada'&&q.t>(f?1.9:2.4)+(q.mar?1.5:0)){q.mar=0;q.n++;pasaJ('libre')}
  q.bal=q.bal.filter(o=>{o.u+=d/o.T;if(o.reb){o.rx+=o.rv*d;return(o.ru+=d)<.5}if(o.u<1)return 1;if(cubre(q,o.x,60)){o.reb=1;o.ru=0;o.rx=o.x;o.rv=(o.x>=q.tx?1:-1)*260;bip(640,500);return 1}golpeJ(o.x,SYJ()+20);return 0})}
-function frotaJ(a,b){const q=G.jefe;if(!q)return;const n=q.blo.length;for(const m of q.blo)if(Math.hypot(m.x-a,m.y-b)<m.r+10)m.v-=.09;q.blo=q.blo.filter(m=>m.v>.12);if(q.blo.length<n)bip(880,1100)}
+function frotaJ(a,b){const q=G.jefe;if(!q)return;const n=q.blo.length;for(const m of q.blo)if(Math.hypot(m.x-a,m.y-b)<m.r+12)m.v-=.13;q.blo=q.blo.filter(m=>m.v>.12);if(q.blo.length<n)bip(880,1100)}
 const bocaJ=q=>[q.x,Y.bar-(q.e==='cansada'?62:80)];
 // dibujo de la hamburguesa: cara normal, boca abierta, cansada o golpeada, con los mordiscos que va sumando
 function burger0(ex,mo){const ab=ex==='boca'?30:ex==='can'?10:0,B='#e2a04e',b2='#c97f33';x.lineCap='round';
