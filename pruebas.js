@@ -2,33 +2,38 @@
 {
 const J=window.juego,G=J.G,$=i=>document.getElementById(i);
 const css=document.createElement('style');css.textContent=`
-#pbtn{position:fixed;width:auto;margin:0;right:6px;bottom:6px;z-index:90;height:38px;padding:0 14px;border:2px solid #fff;border-radius:19px;background:#1c6fae;color:#fff;font:800 14px Figtree,system-ui,sans-serif;opacity:.9}
-#ppan{position:fixed;inset:0;z-index:91;background:#1a0b33cc;display:flex;align-items:flex-end;justify-content:center}#ppan[hidden]{display:none}
-#ppan>div{width:min(100%,440px);max-height:88%;overflow:auto;background:#fff4dc;color:#2a1430;border-radius:20px 20px 0 0;padding:14px 16px 20px;font:600 15px/1.35 Figtree,system-ui,sans-serif}
-#ppan h2,#ppan h3{color:#2a1430;text-align:left}#ppan p{text-align:left}#ppan h2{margin:0;font-size:20px}#ppan h3{margin:14px 0 6px;font-size:15px}#ppan p{margin:4px 0 0;font-size:14px}
-#ppan .f{display:flex;flex-wrap:wrap;gap:7px}#ppan button{width:auto;margin:0;flex:0 1 auto;min-height:42px;padding:0 13px;border:0;border-radius:12px;background:#4a2a72;color:#fff;font:700 14px Figtree,system-ui,sans-serif}
-#ppan .r{background:#d8362c}#ppan .g{background:#2f8f5b}#ppan .top{display:flex;justify-content:space-between;align-items:center}
-#pn{min-width:92px;align-self:center;text-align:center;font-size:17px;font-weight:800}`;document.head.append(css);
-const b=document.createElement('button');b.id='pbtn';b.textContent='Prueba';
-const p=document.createElement('div');p.id='ppan';p.hidden=true;
-const NOV=[['mosquitos','Mosquitos'],['perro','Perro'],['robo','Ladrón'],['insp','Bromatología'],['calor','Ola de calor'],['pico','Hora pico'],['app','Pedido por la app'],['gas','Garrafa vacía']];
-p.innerHTML=`<div><div class="top"><h2>Panel de prueba</h2><button class="g" data-x="cierra">Cerrar</button></div><p>Nada de lo que hagas acá toca el juego real ni el ranking.</p>
-<h3>Ir a una noche</h3><div class="f"><button data-x="menos">−</button><span id="pn"></span><button data-x="mas">+</button><button class="r" data-x="ir">Jugar esa noche</button><button data-x="galpon">Ver su galpón</button></div>
-<h3>Que aparezca ahora</h3><div class="f">${NOV.map(([k,n])=>`<button data-e="${k}">${n}</button>`).join('')}</div>
-<h3>Caja y mejoras</h3><div class="f"><button data-x="plata">Sumar $50.000</button><button data-x="todo">Tener todas las mejoras</button><button data-x="nada">Quitar todas</button></div>
-<h3>Otros</h3><div class="f"><button data-x="fin">Terminar la noche</button><button data-x="primera">Ver las presentaciones de nuevo</button><button data-x="borra">Empezar de cero</button></div><p id="pav" role="status"></p></div>`;
-document.body.append(b,p);
-let n=J.PT.noche,pausaba=0;const pinta=t=>{$('pn').textContent='Noche '+n;$('pav').textContent=t||`Caja: $${J.PT.caja.toLocaleString('es-AR')}`};
-const abre=()=>{n=G.fase==='juego'?G.noche:J.PT.noche;pausaba=G.pausa;G.pausa=1;pinta();p.hidden=false},cierra=()=>{p.hidden=true;G.pausa=pausaba};
+#pbtn{position:fixed;width:auto;margin:0;right:6px;bottom:6px;z-index:90;height:40px;padding:0 16px;border:2px solid #fff;border-radius:20px;background:#1c6fae;color:#fff;font:800 15px Figtree,system-ui,sans-serif}
+#ppan{position:fixed;inset:0;z-index:91;background:#1a0b33e6;display:flex;justify-content:center}#ppan[hidden],#ppan [hidden]{display:none!important}
+#ppan>div{width:min(100%,440px);overflow:auto;background:#fff4dc;color:#2a1430;padding:16px 16px 28px;font:600 16px/1.4 Figtree,system-ui,sans-serif}
+#ppan h2{margin:0 0 4px;font:800 23px/1.15 Figtree,system-ui,sans-serif;color:#2a1430;text-align:left}#ppan p,#ppan ol{margin:0 0 12px;text-align:left;font-size:16px}#ppan ol{padding-left:22px}#ppan li{margin:0 0 8px}
+#ppan button{width:auto;margin:0;min-height:48px;padding:0 16px;border:0;border-radius:13px;background:#4a2a72;color:#fff;font:800 16px Figtree,system-ui,sans-serif}
+#ppan .op{display:block;width:100%;margin:0 0 9px;padding:11px 14px;background:#fff;color:#2a1430;text-align:left;box-shadow:0 3px 0 #e2cc9c}#ppan .op span{display:block;font-weight:600;font-size:14px;color:#6b4a66}
+#ppan .r{background:#d8362c;width:100%;margin-bottom:9px}#ppan .s{background:#eadfc6;color:#2a1430;width:100%;margin-bottom:9px}
+#ppan .f{display:flex;gap:9px;align-items:center;justify-content:center;margin:0 0 12px}#pn{min-width:120px;text-align:center;font-size:20px;font-weight:800}`;document.head.append(css);
+const TODO=()=>Object.fromEntries(J.TIENDA.filter(t=>t[0]!=='repuesto').map(t=>[t[0],t[3].length])),ensucia=n=>{for(let i=0;i<n;i++)J.mancha()};
+const carne=()=>{if(!Object.keys(G.co).some(k=>/^p\d/.test(k)&&G.co[k]))G.co.p0={k:'chori',l:[0,0],s:0}};
+// título, resumen, pasos, noche, mejoras, qué pasa al empezar
+const P=[
+ ['Jefe final: la hamburguesa','Nuevo. Doble Furia, el jefe de la costanera',['Tocala para tirarle comida.','Cuando ataca, apretá la mitad de abajo y mové la tabla para cubrirte de los pepinos y del kétchup.','Después de atacar queda cansada: ahí cada golpe vale doble.','Tenés cinco corazones. A mitad de vida se enoja y ataca más rápido.'],7,{},()=>J.jefeBurger(),2],
+ ['Mosquitos','Los espantás a ojotazos',['Aparecen tres mosquitos arriba de la cocina.','Tocá cada uno para tirarle una ojota.'],3,{},()=>J.mosquitos()],
+ ['Mosquitera eléctrica','Ya comprada, para ver cómo queda',['Mirá la lámpara violeta, a la izquierda del mostrador.','Cada tanto fríe un mosquito, y no tiene que venir ninguno grande.'],5,{mosq:1}],
+ ['Ola de calor','Muchos piden solo bebida',['Fijate en el fondo anaranjado y en los clientes transpirados.','La mitad tiene que pedir solo una bebida.'],8,{}],
+ ['Pedido por celular','Chorivolando, la app de reparto',['Suena el celular del mostrador: tocá Aceptar.','Cociná lo que pide, como con cualquier cliente.','Cuando esté todo, tocá Embolsar.','Pasa el repartidor y te llega la calificación.'],7,{},()=>J.pideRep()],
+ ['Bromatología','Limpiá antes de que llegue',['El mostrador arranca sucio: frotá las manchas con el dedo.','A los 25 segundos llega el inspector.','Limpio ganás $1.500. Repetila sin limpiar y te cobra la multa.'],6,{},()=>{G.plata=5000;ensucia(6);G.insp=25}],
+ ['Ladrón','Sacalo a chorizazos',['Tocá al ladrón o deslizá hacia él para tirarle comida.','Con tres aciertos se va.'],5,{},()=>{G.plata=6000;J.robo()}],
+ ['Perro','Hacele yuyu',['Hay un chorizo en la plancha y el perro lo quiere.','Tocalo antes de que llegue a la carne.'],3,{},()=>{carne();J.perro()}],
+ ['Hora pico','Caen varios clientes juntos',['Al ratito de empezar se llena la fila.','Fijate si llegás a atender a todos.'],8,{},()=>{G.pi=G.lleg;G.prox=.1}],
+ ['Garrafa vacía','Se corta el fuego',['La cocina se queda sin gas.','Tocá la garrafa, a la derecha de Bebida, y cambiala.'],4,{},()=>{carne();J.PT.gas=.01}],
+ ['El carri con todo comprado','Cómo se ven las mejoras juntas',['Regá las plantitas y abrí el puesto.','Fijate que nada tape a nada.'],9,'todo',null,1]];
+const b=document.createElement('button');b.id='pbtn';b.textContent='Pruebas';const p=document.createElement('div');p.id='ppan';p.hidden=true;p.innerHTML='<div></div>';document.body.append(b,p);
+const caja=p.firstChild;let n=1,pausaba=0,ult=null;
 const limpio=()=>{for(const i of['inicio','fin','tienda','armar','pausa','radio','foto','rank','cuenta'])if($(i))$(i).hidden=true};
-const juega=()=>{limpio();G.tut=null;J.arranca();G.pausa=0;p.hidden=true};
-const vivo=()=>{if(G.fase!=='juego'||G.tut)juega();else cierra();G.pausa=0;if($('pausa'))$('pausa').hidden=true;if(G.prev){G.rego=1;J.abrePuesto()}};
-const EV={mosquitos(){G.per=null;J.mosquitos()},perro(){G.mos=null;if(!Object.keys(G.co).some(k=>/^p\d/.test(k)&&G.co[k]))G.co.p0={k:'chori',l:[0,0],s:0};J.perro()},robo(){G.mos=G.per=null;if(G.plata<3000)G.plata=6000;J.robo()},insp(){G.insp=.1},calor(){G.calor=1;G.prox=.5},pico(){G.pi=G.lleg;G.prox=.1},app(){G.rep=null;J.pideRep()},gas(){J.PT.gas=.03}};
-const EN={calor:4,app:7,gas:4,insp:6,pico:3};
-const X={cierra,menos(){n=Math.max(1,n-1);pinta()},mas(){n++;pinta()},ir(){J.PT.noche=n;J.PT.gas=1;J.guardaP();juega()},galpon(){J.PT.noche=n;J.guardaP();limpio();G.fase='menu';G.pausa=0;p.hidden=true;J.abreTienda()},
- plata(){J.PT.caja+=50000;J.guardaP();pinta()},todo(){for(const t of J.TIENDA)if(t[0]!=='repuesto')J.PT.tiene[t[0]]=t[3].length;J.PT.seca=0;J.guardaP();pinta('Listo, tenés todo. Se ve al empezar una noche.')},nada(){J.PT.tiene={};J.guardaP();pinta('Listo, sin mejoras.')},
- fin(){vivo();if(!G.pun.length){G.pun=[88,91];G.rap=[.8];G.ok=8;G.plata=G.plata||9000}Object.assign(G,{rob:null,mos:null,noti:null,rep:null,repN:0,lleg:999,n:999,fila:[null,null,null]})},
- primera(){for(const k of['lad','rob','mos','per'])delete J.visto[k];J.guarda();pinta('El ladrón, el perro y los mosquitos se presentan como la primera vez.')},
- borra(){Object.assign(J.PT,J.PT0());J.guardaP();n=1;pinta('Partida de prueba en cero.')}};
-b.onclick=abre;p.onclick=e=>{if(e.target===p)return cierra();const t=e.target.closest('button');if(!t)return;if(t.dataset.x)return X[t.dataset.x]();const k=t.dataset.e;if((EN[k]||1)>(G.fase==='juego'?G.noche:J.PT.noche)){J.PT.noche=EN[k];J.guardaP();juega()}vivo();setTimeout(EV[k],400)};
+const lista=()=>{caja.innerHTML=`<h2>¿Qué querés probar?</h2><p>Esto no toca tu partida real ni el ranking.</p>${G.fase==='juego'?'<button class="s" data-x="cierra">Volver al juego</button>':''}${P.map((o,i)=>`<button class="op" data-p="${i}">${o[0]}<span>${o[1]}</span></button>`).join('')}<button class="op" data-x="noche">Una noche completa<span>Elegís cuál y la jugás de principio a fin</span></button><button class="op" data-x="galpon">El galpón con plata<span>Para ver y comprar mejoras</span></button><button class="s" data-x="cierra">Jugar normal</button>`;caja.scrollTop=0};
+const detalle=i=>{const o=P[ult=i];caja.innerHTML=`<h2>${o[0]}</h2><ol>${o[2].map(t=>`<li>${t}</li>`).join('')}</ol><button class="r" data-x="empieza">Empezar la prueba</button><button class="s" data-x="lista">Ver las otras pruebas</button>`};
+const noche=()=>{caja.innerHTML=`<h2>Una noche completa</h2><p>Elegí la noche y si querés tener mejoras.</p><div class="f"><button data-x="menos" aria-label="Noche anterior">−</button><span id="pn">Noche ${n}</span><button data-x="mas" aria-label="Noche siguiente">+</button></div><button class="r" data-x="sin">Jugar sin mejoras</button><button class="r" data-x="con">Jugar con todas las mejoras</button><button class="s" data-x="lista">Ver las otras pruebas</button>`};
+const abre=()=>{pausaba=G.pausa;G.pausa=1;lista();p.hidden=false},cierra=()=>{p.hidden=true;G.pausa=pausaba};
+const juega=(nn,tiene)=>{const T=J.PT;T.noche=nn;T.gas=1;T.repu=1;T.seca=0;T.ayu=[];T.tiene=tiene==='todo'?TODO():{...tiene};T.caja=Math.max(T.caja,5000);J.guardaP();limpio();G.tut=null;J.arranca();G.pausa=0;p.hidden=true};
+const X={cierra,lista,noche(){n=J.PT.noche;noche()},menos(){n=Math.max(1,n-1);noche()},mas(){n++;noche()},sin(){juega(n,{})},con(){juega(n,'todo')},galpon(){J.PT.caja=150000;J.PT.noche=Math.max(6,J.PT.noche);J.PT.tiene={};J.guardaP();limpio();G.fase='menu';G.pausa=0;p.hidden=true;J.abreTienda()},
+ empieza(){const o=P[ult];if(o[6]===2){J.PT.noche=o[3];limpio();G.pausa=0;p.hidden=true;return o[5]()}juega(o[3],o[4]);Object.assign(G,{robT:null,perT:null,insp:null,mosN:null,repN:0});if(o[6])return;if(G.prev){G.rego=1;G.mug=[];J.abrePuesto()}if(o[5])setTimeout(o[5],900)}};
+b.onclick=abre;p.onclick=e=>{const t=e.target.closest('button');if(!t)return;t.dataset.p?detalle(+t.dataset.p):X[t.dataset.x]()};abre();
 }
