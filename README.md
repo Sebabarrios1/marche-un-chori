@@ -44,3 +44,9 @@ HTML, CSS y JavaScript en un solo archivo. Los gráficos se dibujan en Canvas 2D
 El juego muestra bebidas alcohólicas: para mayores de 18.
 
 Hecho por [Seba Barrios](https://www.linkedin.com/in/roberto-sebastian-barrios). © 2026, todos los derechos reservados (ver `LICENSE`).
+
+## Cómo se trabaja
+
+- `main`: lo que juega la gente en www.marcheunchori.com.ar.
+- `pruebas`: los cambios nuevos se prueban acá. Fuera de la dirección real no hay cuentas ni ranking, y aparece un panel de prueba (`pruebas.js`) para saltar a cualquier noche.
+- Cuando un cambio está aprobado, `pruebas` se une a `main`.
